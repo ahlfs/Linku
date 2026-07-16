@@ -1,4 +1,4 @@
-# Linku (PHP Native Bookmark Manager)
+# Linku (PHP Native Link Manager)
 
 Linku adalah pengelola bookmark dan tautan web premium yang dideploy secara lokal. Sistem ini dibuat menggunakan **PHP Native** murni dengan arsitektur file datar (*flat file structure*) yang sederhana, andal, mudah dideploy pada XAMPP, dan memiliki performa sangat cepat.
 
