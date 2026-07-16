@@ -111,12 +111,21 @@ include __DIR__ . '/includes/sidebar.php';
                     <button onclick="copyMarkdown(<?= json_encode($link['title']) ?>, <?= json_encode($link['url']) ?>)" class="w-full px-4 py-2.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-3 cursor-pointer text-left">
                         <i data-lucide="file-text" class="w-4 h-4 text-body"></i> Salin Markdown
                     </button>
-                    <form action="api.php?action=archive_link" method="POST" class="m-0">
-                        <input type="hidden" name="id" value="<?= $link['id'] ?>">
-                        <button type="submit" class="w-full px-4 py-2.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-3 cursor-pointer text-left">
-                            <i data-lucide="archive" class="w-4 h-4 text-body"></i> Arsipkan
-                        </button>
-                    </form>
+                    <?php if ($link['is_archived']): ?>
+                        <form action="api.php?action=unarchive_link" method="POST" class="m-0">
+                            <input type="hidden" name="id" value="<?= $link['id'] ?>">
+                            <button type="submit" class="w-full px-4 py-2.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-3 cursor-pointer text-left">
+                                <i data-lucide="archive-restore" class="w-4 h-4 text-body"></i> Buka Arsip
+                            </button>
+                        </form>
+                    <?php else: ?>
+                        <form action="api.php?action=archive_link" method="POST" class="m-0">
+                            <input type="hidden" name="id" value="<?= $link['id'] ?>">
+                            <button type="submit" class="w-full px-4 py-2.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-3 cursor-pointer text-left">
+                                <i data-lucide="archive" class="w-4 h-4 text-body"></i> Arsipkan
+                            </button>
+                        </form>
+                    <?php endif; ?>
                     <div class="h-px bg-border my-1"></div>
                     <button onclick="openEditLinkModal()" class="w-full px-4 py-2.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-3 cursor-pointer text-left">
                         <i data-lucide="edit" class="w-4 h-4 text-body"></i> Edit Tautan

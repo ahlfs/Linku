@@ -130,11 +130,6 @@ $activePage = $activePage ?? 'dashboard';
             <a href="search.php" class="sm:hidden p-2.5 rounded-xl hover:bg-soft-bg text-body transition-colors cursor-pointer" aria-label="Cari">
                 <i data-lucide="search" class="w-5 h-5"></i>
             </a>
-            <!-- Simple user badge -->
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-soft-bg text-xs font-semibold text-heading select-none">
-                <div class="w-2 h-2 rounded-full bg-google-green animate-pulse"></div>
-                Online
-            </div>
         </div>
     </header>
 

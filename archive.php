@@ -146,7 +146,13 @@ include __DIR__ . '/includes/sidebar.php';
                                         <a href="link.php?id=<?= $link['id'] ?>" class="w-full px-3 py-1.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-2">
                                             <i data-lucide="eye" class="w-3.5 h-3.5"></i> Detail
                                         </a>
-                                        <button onclick="openMoveLinkModal(<?= $link['id'] ?>, <?= $link['folder_id'] ?>)" class="w-full px-3 py-1.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-2 text-left">
+                                        <form action="api.php?action=unarchive_link" method="POST" class="m-0">
+                                            <input type="hidden" name="id" value="<?= $link['id'] ?>">
+                                            <button type="submit" class="w-full px-3 py-1.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-2 text-left">
+                                                <i data-lucide="archive-restore" class="w-3.5 h-3.5"></i> Buka Arsip
+                                            </button>
+                                        </form>
+                                        <button onclick="openMoveLinkModal(<?= $link['id'] ?>, <?= $link['folder_id'] ?: 'null' ?>)" class="w-full px-3 py-1.5 text-xs text-heading hover:bg-soft-bg flex items-center gap-2 text-left">
                                             <i data-lucide="folder-output" class="w-3.5 h-3.5"></i> Pindahkan
                                         </button>
                                         <form action="api.php?action=delete_link" method="POST" class="m-0" data-confirm-delete="Hapus tautan '<?= htmlspecialchars($link['title']) ?>'?">
@@ -190,6 +196,12 @@ include __DIR__ . '/includes/sidebar.php';
                                         <button onclick="toggleLinkFavorite(<?= $link['id'] ?>, this)" class="p-1.5 hover:bg-soft-bg rounded-lg cursor-pointer">
                                             <i data-lucide="star" class="w-4 h-4 <?= $link['is_favorite'] ? 'text-google-yellow fill-google-yellow' : 'text-body/50' ?>"></i>
                                         </button>
+                                        <form action="api.php?action=unarchive_link" method="POST" class="m-0 inline-block" title="Buka Arsip">
+                                            <input type="hidden" name="id" value="<?= $link['id'] ?>">
+                                            <button type="submit" class="p-1.5 hover:bg-soft-bg rounded-lg text-body cursor-pointer">
+                                                <i data-lucide="archive-restore" class="w-4 h-4"></i>
+                                            </button>
+                                        </form>
                                         <a href="link.php?id=<?= $link['id'] ?>" class="p-1.5 hover:bg-soft-bg rounded-lg text-body" title="Detail">
                                             <i data-lucide="eye" class="w-4 h-4"></i>
                                         </a>

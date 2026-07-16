@@ -146,6 +146,16 @@ switch ($action) {
         header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? 'dashboard.php'));
         break;
 
+    case 'unarchive_link':
+        $id = (int)($_POST['id'] ?? 0);
+        $link = db()->get('links', '*', ['id' => $id, 'workspace_id' => $workspace['id']]);
+        if ($link) {
+            db()->update('links', ['is_archived' => 0], ['id' => $id]);
+            $_SESSION['success'] = 'Link berhasil dipulihkan dari arsip.';
+        }
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? 'dashboard.php'));
+        break;
+
     case 'restore_folder':
         $id = (int)($_POST['id'] ?? 0);
         $folder = db()->get('folders', '*', ['id' => $id, 'workspace_id' => $workspace['id']]);
