@@ -1,0 +1,22 @@
+# Composer dependencies
+/vendor/
+
+# Local environment configuration
+.env
+
+# Storage logs
+/storage/logs/*.log
+
+# IDEs and editors
+/.idea/
+/.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
